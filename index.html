@@ -83,6 +83,9 @@
   .tb-call svg{width:14px;height:14px;stroke:var(--sun-300);flex-shrink:0;}
   .tb-apply{background:var(--sun-400);color:var(--navy-900);}
   .top-info{background:var(--sun-400);border-radius:18px;padding:16px 16px 14px;margin:0 0 22px;box-shadow:0 10px 28px rgba(0,0,0,0.35);}
+  .ti-park{display:flex;align-items:center;gap:10px;background:var(--navy-900);border-radius:12px;padding:10px 12px;margin:0 0 14px;box-shadow:0 3px 0 rgba(0,0,0,.2);}
+  .ti-park .pk-p{flex-shrink:0;width:34px;height:34px;border-radius:50%;background:#FFD84D;color:var(--navy-900);font-size:21px;font-weight:900;display:flex;align-items:center;justify-content:center;line-height:1;}
+  .ti-park .pk-t{font-size:clamp(19px,5.6vw,24px);font-weight:900;color:#fff;letter-spacing:-0.03em;white-space:nowrap;}
   .ti-row{display:flex;gap:10px;align-items:flex-start;}
   .ti-ic{width:30px;height:30px;flex-shrink:0;stroke:var(--navy-900);margin-top:2px;}
   .ti-big{font-size:clamp(22px,6.3vw,28px);font-weight:800;line-height:1.25;letter-spacing:-0.02em;color:var(--navy-900);margin:0;}
@@ -264,10 +267,21 @@
   .price-perk{font-size:15px;}
   .price-perk small{font-size:11.5px;}
   .price-perk small.strong{font-size:14.5px;}
+  .price-perk{background:var(--navy-900);color:#fff;border:none;border-radius:12px;padding:10px 9px;margin-top:12px;font-size:13px;letter-spacing:-0.03em;white-space:nowrap;}
+  .price-perk small,.price-perk small.strong{color:#FFD84D;opacity:1;font-weight:800;font-size:12.5px;}
+  .price-perk .pk-ic{display:inline-block;background:#FFD84D;color:var(--navy-900);font-size:10.5px;font-weight:900;padding:1px 7px;border-radius:999px;margin-bottom:4px;}
+  .price-row.main{padding:8px 0 10px;}
+  .price-row.main .lb{display:flex;align-items:center;gap:6px;font-size:18px;font-weight:900;line-height:1.2;}
+  .price-row.main .bst{font-style:normal;background:#E5252A;color:#fff;font-size:11px;font-weight:900;padding:3px 8px;border-radius:999px;letter-spacing:0;box-shadow:0 2px 0 rgba(0,0,0,.18);}
+  .price-row.main .rc{display:block;font-size:38px;font-weight:900;line-height:1.1;margin-top:2px;}
+  @media(max-width:340px){.price-row.main .rc{font-size:30px;}.price-row.main .lb{font-size:16px;}}
+  .price-row.main .best{display:inline-block;background:var(--navy-900);color:#FFD84D;font-size:11px;font-weight:900;padding:2px 8px;border-radius:999px;margin-left:6px;vertical-align:middle;letter-spacing:0;}
   .pt-card p.t{font-size:17px;}
   .pt-card p.d{font-size:12.5px;}
   .pt-card p.price{font-size:21px;white-space:nowrap;text-align:right;flex-shrink:0;margin-left:10px;}
 
+  .cta-inline{display:flex;flex-direction:column;align-items:center;gap:2px;margin-top:14px;background:var(--sun-400);color:var(--navy-900);border-radius:14px;padding:15px 12px;text-decoration:none;font-weight:900;font-size:18px;box-shadow:0 4px 0 rgba(0,0,0,.18);}
+  .cta-inline small{font-size:12px;font-weight:700;opacity:.8;}
   .share-btn{display:inline-flex;align-items:center;gap:6px;margin-top:8px;background:var(--navy-800);color:var(--sun-400);border:none;border-radius:999px;padding:7px 12px;font-size:12px;font-weight:800;cursor:pointer;font-family:inherit;}
   .share-btn svg{width:14px;height:14px;stroke:var(--sun-400);flex-shrink:0;}
   .toast{position:fixed;left:50%;bottom:110px;transform:translateX(-50%) translateY(20px);background:rgba(8,24,38,.94);color:#fff;font-size:13px;font-weight:700;padding:11px 16px;border-radius:12px;opacity:0;pointer-events:none;transition:.25s;z-index:80;max-width:86%;text-align:center;}
@@ -317,6 +331,7 @@
       </div>
     </div>
     <div class="top-info">
+      <div class="ti-park"><span class="pk-p">P</span><span class="pk-t">헬스장 전용 주차 가능</span></div>
       <div class="ti-row">
         <svg class="ti-ic" viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
         <div>
@@ -376,18 +391,18 @@
       <div class="price-card primary">
         <div class="price-head"><p>1차 사전예약</p><span class="price-badge">선착순 30명</span></div>
         <p class="period">~1월 15일</p>
-        <div class="price-row main"><span>12개월</span><span class="pv">33만원<small>월 27,500원</small></span></div>
+        <div class="price-row main"><span class="pv"><span class="lb"><i class="bst">★ BEST</i>12개월</span><b class="rc">33만원</b><small>월 27,500원</small></span></div>
         <div class="price-row"><span>6개월</span><span>23만원</span></div>
         <div class="price-row"><span>3개월</span><span>13만원</span></div>
-        <div class="price-perk">운동복 + 수건 무료<small class="strong">13.2만원 상당<br>추가 무료혜택</small><small>월 11,000원 × 12개월 기준</small></div>
+        <div class="price-perk"><span class="pk-ic">FREE</span><br>운동복 + 수건 무료<small class="strong">13.2만원 상당 혜택</small></div>
       </div>
       <div class="price-card secondary">
         <div class="price-head"><p>2차 사전예약</p><span class="price-badge" style="background:var(--ivory-dim);">선착순 30명</span></div>
         <p class="period">1월 16일 ~ 31일</p>
-        <div class="price-row main"><span>12개월</span><span class="pv">35만원<small>월 약 29,200원</small></span></div>
+        <div class="price-row main"><span class="pv"><span class="lb"><i class="bst">★ BEST</i>12개월</span><b class="rc">35만원</b><small>월 약 29,200원</small></span></div>
         <div class="price-row"><span>6개월</span><span>25만원</span></div>
         <div class="price-row"><span>3개월</span><span>15만원</span></div>
-        <div class="price-perk">수건 무료<small class="strong">6.6만원 상당<br>추가 무료혜택</small><small>월 5,500원 × 12개월 기준</small></div>
+        <div class="price-perk"><span class="pk-ic">FREE</span><br>수건 무료<small class="strong">6.6만원 상당 혜택</small></div>
       </div>
     </div>
     <div class="pt-card">
@@ -396,18 +411,11 @@
           <p class="t" style="margin:0;">1:1 PT</p>
           <span class="price-badge" style="background:rgba(255,255,255,0.15);color:var(--sun-400);">선착순 20명</span>
         </div>
-        <p class="d">사전예약 시 회원권 + 운동복 + 수건 무료</p>
+        <p class="d">사전예약 시 회원권·운동복·수건 무료</p>
       </div>
       <p class="price">회당 4.5만원</p>
     </div>
-  </section>
-
-  <!-- 이벤트 혜택 -->
-  <section style="padding-top:0;">
-    <p class="section-label">Beginner</p>
-    <h2>헬린이 놀이터 혜택</h2>
-    <div class="benefit-list">
-      <div class="benefit-item">
+    <div class="benefit-item" style="margin-top:10px;">
         <div class="benefit-ic">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
         </div>
@@ -417,12 +425,20 @@
           <button type="button" class="share-btn" onclick="shareFriend()"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>지인에게 링크 보내기</button>
         </div>
       </div>
+    <a class="cta-inline" href="#apply">사전예약 신청하기<small>선착순 · 무료 · 30초면 끝나요</small></a>
+  </section>
+
+  <!-- 이벤트 혜택 -->
+  <section style="padding-top:0;">
+    <p class="section-label">Beginner</p>
+    <h2>헬린이 놀이터 혜택</h2>
+    <div class="benefit-list">
       <div class="benefit-item">
         <div class="benefit-ic">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
         </div>
         <div>
-          <p class="benefit-t">헬린이 놀이터 QR 운동영상</p>
+          <p class="benefit-t">헬린이를 위한 운동영상 QR</p>
           <p class="benefit-d">기구마다 QR코드 부착, 찍으면 바로 사용법 영상이 나와요</p>
         </div>
       </div>
@@ -431,7 +447,7 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
         </div>
         <div>
-          <p class="benefit-t">위클리 루틴 제공</p>
+          <p class="benefit-t">헬린이를 위한 위클리 루틴 제공</p>
           <p class="benefit-d">매주 새로운 운동 루틴을 짜서 안내해드려요</p>
         </div>
       </div>
@@ -440,42 +456,9 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
         </div>
         <div>
-          <p class="benefit-t">회원권 등록 시 PT 2회 제공</p>
+          <p class="benefit-t">헬린이를 위한 무료 PT 2회 제공</p>
           <p class="benefit-d">헬스 회원권만 등록하셔도 PT 2회를 무료로 받아보실 수 있어요</p>
         </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 리뉴얼 포인트 -->
-  <section style="padding-top:0;">
-    <p class="section-label">Opening</p>
-    <h2>웨일짐24 헬스&PT는 이렇게 만들어집니다</h2>
-    <div class="grid2">
-      <div class="card">
-        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 2 7l10 5 10-5-10-5z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg>
-        <p>2개 층 분리 운영</p>
-        <small>2F 유산소존 · 3F 웨이트존</small>
-      </div>
-      <div class="card">
-        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
-        <p>24시간 연중무휴</p>
-        <small>내 일정에 맞춰 언제든</small>
-      </div>
-      <div class="card">
-        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.48 12.89 17 22l-5-3-5 3 1.52-9.11"/></svg>
-        <p>해외 명품 머신 구성</p>
-        <small>해머스트렝스·파나타 등 5개 브랜드</small>
-      </div>
-      <div class="card">
-        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
-        <p>쾌적한 신설 공간</p>
-        <small>200평대 넓은 공간</small>
-      </div>
-      <div class="card wide">
-        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
-        <p>개별 샤워실 및 파우더룸</p>
-        <small>프라이빗하게 씻고 가세요</small>
       </div>
     </div>
   </section>
@@ -515,16 +498,88 @@
     </div>
   </section>
 
-  <!-- 24시간 -->
+  <!-- 리뉴얼 포인트 + 24시간 -->
   <section style="padding-top:0;">
-    <p class="section-label">Freedom</p>
-    <h2>24시간이라 가능한 것들</h2>
+    <p class="section-label">Opening</p>
+    <h2>웨일짐24 헬스&PT는 이렇게 만들어집니다</h2>
+    <div class="grid2">
+      <div class="card">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 2 7l10 5 10-5-10-5z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg>
+        <p>2개 층 분리 운영</p>
+        <small>2F 유산소존 · 3F 웨이트존</small>
+      </div>
+      <div class="card">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+        <p>24시간 연중무휴</p>
+        <small>내 일정에 맞춰 언제든</small>
+      </div>
+      <div class="card">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.48 12.89 17 22l-5-3-5 3 1.52-9.11"/></svg>
+        <p>해외 명품 머신 구성</p>
+        <small>해머스트렝스·파나타 등 5개 브랜드</small>
+      </div>
+      <div class="card">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
+        <p>쾌적한 신설 공간</p>
+        <small>200평대 넓은 공간</small>
+      </div>
+      <div class="card wide">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
+        <p>개별 샤워실 및 파우더룸</p>
+        <small>프라이빗하게 씻고 가세요</small>
+      </div>
+    </div>
+    <h3 style="font-size:16px;font-weight:800;margin:22px 0 10px;color:var(--navy-900);">24시간이라 가능한 것들</h3>
     <div class="check-list">
       <div class="check-item"><span class="dot"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg></span>출근 전 운동</div>
       <div class="check-item"><span class="dot"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg></span>퇴근 후 늦은 시간 운동</div>
       <div class="check-item"><span class="dot"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg></span>주말, 명절 새벽 운동</div>
       <div class="check-item"><span class="dot"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg></span>하루 입장 무제한</div>
     </div>
+  </section>
+
+  <!-- 위치 -->
+  <section style="padding-top:0;">
+    <p class="section-label">Location</p>
+    <h2>오시는 길</h2>
+    <svg class="map-svg" viewBox="0 0 360 400" role="img" aria-label="웨일짐24 약도: 펠루시드 아파트 오른쪽, 엔마트 건너편, 메가MGC커피 바로 위">
+      <rect width="360" height="400" fill="#E9EEF3"/>
+      <rect x="0" y="188" width="360" height="60" fill="#FFFFFF"/>
+      <rect x="170" y="0" width="56" height="400" fill="#FFFFFF"/>
+      <rect x="14" y="14" width="144" height="162" rx="16" fill="#D5DEE8"/>
+      <rect x="14" y="260" width="144" height="126" rx="16" fill="#DCE4EC"/>
+      <rect x="238" y="260" width="108" height="126" rx="16" fill="#DCE4EC"/>
+      <rect x="238" y="14" width="108" height="162" rx="16" fill="#FFE9A8" stroke="#0C2340" stroke-width="4"/>
+      <text x="86" y="92" text-anchor="middle" font-size="22" font-weight="800" fill="#0C2340">펠루시드</text>
+      <text x="86" y="120" text-anchor="middle" font-size="22" font-weight="800" fill="#0C2340">아파트</text>
+      <circle cx="292" cy="56" r="20" fill="#FFC93C" stroke="#0C2340" stroke-width="5"/><circle cx="292" cy="56" r="6.5" fill="#0C2340"/>
+      <text x="292" y="116" text-anchor="middle" font-size="22" font-weight="900" fill="#0C2340">웨일짐24</text>
+      <text x="292" y="142" text-anchor="middle" font-size="18" font-weight="800" fill="#0C2340">헬스&amp;PT</text>
+      <text x="292" y="165" text-anchor="middle" font-size="15" font-weight="700" fill="#5A4A10">2·3층</text>
+      <circle cx="86" cy="298" r="20" fill="#F26B3A"/><g transform="translate(74 286)" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/></g>
+      <text x="86" y="350" text-anchor="middle" font-size="22" font-weight="800" fill="#0C2340">N마트</text>
+      <text x="86" y="373" text-anchor="middle" font-size="16" font-weight="700" fill="#5A6B7D">(엔마트)</text>
+      <circle cx="292" cy="298" r="20" fill="#8A6F5A"/><g transform="translate(280 286)" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><path d="M6 2v2M10 2v2M14 2v2"/></g>
+      <text x="292" y="350" text-anchor="middle" font-size="19" font-weight="800" fill="#0C2340">메가MGC</text>
+      <text x="292" y="373" text-anchor="middle" font-size="19" font-weight="800" fill="#0C2340">커피</text>
+      <text x="70" y="225" text-anchor="middle" font-size="16" font-weight="700" fill="#8A99A9">권선로</text>
+      <text x="320" y="225" text-anchor="middle" font-size="16" font-weight="700" fill="#8A99A9">권선로</text>
+      <text transform="translate(204 330) rotate(-90)" text-anchor="middle" font-size="16" font-weight="700" fill="#8A99A9">세지로</text>
+      <path d="M156 95H238" stroke="#0C2340" stroke-width="3" stroke-dasharray="7 6"/>
+      <rect x="152" y="78" width="92" height="34" rx="17" fill="#0C2340"/>
+      <text x="198" y="101" text-anchor="middle" font-size="18" font-weight="800" fill="#FFFFFF">바로 옆</text>
+      <path d="M150 262L246 174" stroke="#0C2340" stroke-width="3" stroke-dasharray="7 6"/>
+      <rect x="104" y="199" width="188" height="38" rx="19" fill="#0C2340"/>
+      <text x="198" y="225" text-anchor="middle" font-size="19" font-weight="800" fill="#FFFFFF">엔마트 건너편</text>
+    </svg>
+    <div class="map-box">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+      <p style="font-size:16px;font-weight:800;color:var(--navy-800);">경기도 수원시 권선구 세지로 110, 2·3층</p>
+      <p>펠루시드 아파트 바로 옆 · 엔마트 건너편</p>
+      <p>매교역 도보 7분 · 전용 주차 가능</p>
+    </div>
+    <a href="https://map.naver.com/p/search/%EC%88%98%EC%9B%90%EC%8B%9C%20%EA%B6%8C%EC%84%A0%EA%B5%AC%20%EC%84%B8%EC%A7%80%EB%A1%9C%20110" target="_blank" rel="noopener" style="display:block;margin-top:10px;text-align:center;font-size:13px;font-weight:700;color:var(--navy-800);background:var(--ivory-dim);border-radius:10px;padding:11px;text-decoration:none;">네이버지도에서 길찾기</a>
+    <a href="tel:01046634040" style="display:block;margin-top:8px;text-align:center;font-size:13px;font-weight:800;color:var(--navy-900);background:var(--sun-400);border-radius:10px;padding:11px;text-decoration:none;">전화 문의 010-4663-4040</a>
   </section>
 
   <!-- 매니저 · 트레이너 -->
@@ -598,7 +653,7 @@
       </details>
       <details>
         <summary>주차는 가능한가요?</summary>
-        <p>주차는 무료로 이용하실 수 있어요. 다만 5대 한정이라, 매교역에서 걸어오시면 더 편해요.</p>
+        <p>헬스장 전용 주차장이 있어서 무료로 이용하실 수 있어요.</p>
       </details>
       <details>
         <summary>일시정지(홀딩)가 가능한가요?</summary>
@@ -613,50 +668,6 @@
         <p>1차(~1월 15일)와 2차(1월 16일~31일) 각각 선착순 30명이고, PT는 선착순 20명이에요.</p>
       </details>
     </div>
-  </section>
-
-  <!-- 위치 -->
-  <section style="padding-top:0;">
-    <p class="section-label">Location</p>
-    <h2>오시는 길</h2>
-    <svg class="map-svg" viewBox="0 0 360 400" role="img" aria-label="웨일짐24 약도: 펠루시드 아파트 오른쪽, 엔마트 건너편, 메가MGC커피 바로 위">
-      <rect width="360" height="400" fill="#E9EEF3"/>
-      <rect x="0" y="188" width="360" height="60" fill="#FFFFFF"/>
-      <rect x="170" y="0" width="56" height="400" fill="#FFFFFF"/>
-      <rect x="14" y="14" width="144" height="162" rx="16" fill="#D5DEE8"/>
-      <rect x="14" y="260" width="144" height="126" rx="16" fill="#DCE4EC"/>
-      <rect x="238" y="260" width="108" height="126" rx="16" fill="#DCE4EC"/>
-      <rect x="238" y="14" width="108" height="162" rx="16" fill="#FFE9A8" stroke="#0C2340" stroke-width="4"/>
-      <text x="86" y="92" text-anchor="middle" font-size="22" font-weight="800" fill="#0C2340">펠루시드</text>
-      <text x="86" y="120" text-anchor="middle" font-size="22" font-weight="800" fill="#0C2340">아파트</text>
-      <circle cx="292" cy="56" r="20" fill="#FFC93C" stroke="#0C2340" stroke-width="5"/><circle cx="292" cy="56" r="6.5" fill="#0C2340"/>
-      <text x="292" y="116" text-anchor="middle" font-size="22" font-weight="900" fill="#0C2340">웨일짐24</text>
-      <text x="292" y="142" text-anchor="middle" font-size="18" font-weight="800" fill="#0C2340">헬스&amp;PT</text>
-      <text x="292" y="165" text-anchor="middle" font-size="15" font-weight="700" fill="#5A4A10">2·3층</text>
-      <circle cx="86" cy="298" r="20" fill="#F26B3A"/><g transform="translate(74 286)" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/></g>
-      <text x="86" y="350" text-anchor="middle" font-size="22" font-weight="800" fill="#0C2340">N마트</text>
-      <text x="86" y="373" text-anchor="middle" font-size="16" font-weight="700" fill="#5A6B7D">(엔마트)</text>
-      <circle cx="292" cy="298" r="20" fill="#8A6F5A"/><g transform="translate(280 286)" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><path d="M6 2v2M10 2v2M14 2v2"/></g>
-      <text x="292" y="350" text-anchor="middle" font-size="19" font-weight="800" fill="#0C2340">메가MGC</text>
-      <text x="292" y="373" text-anchor="middle" font-size="19" font-weight="800" fill="#0C2340">커피</text>
-      <text x="70" y="225" text-anchor="middle" font-size="16" font-weight="700" fill="#8A99A9">권선로</text>
-      <text x="320" y="225" text-anchor="middle" font-size="16" font-weight="700" fill="#8A99A9">권선로</text>
-      <text transform="translate(204 330) rotate(-90)" text-anchor="middle" font-size="16" font-weight="700" fill="#8A99A9">세지로</text>
-      <path d="M156 95H238" stroke="#0C2340" stroke-width="3" stroke-dasharray="7 6"/>
-      <rect x="152" y="78" width="92" height="34" rx="17" fill="#0C2340"/>
-      <text x="198" y="101" text-anchor="middle" font-size="18" font-weight="800" fill="#FFFFFF">바로 옆</text>
-      <path d="M150 262L246 174" stroke="#0C2340" stroke-width="3" stroke-dasharray="7 6"/>
-      <rect x="104" y="199" width="188" height="38" rx="19" fill="#0C2340"/>
-      <text x="198" y="225" text-anchor="middle" font-size="19" font-weight="800" fill="#FFFFFF">엔마트 건너편</text>
-    </svg>
-    <div class="map-box">
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-      <p style="font-size:16px;font-weight:800;color:var(--navy-800);">경기도 수원시 권선구 세지로 110, 2·3층</p>
-      <p>펠루시드 아파트 바로 옆 · 엔마트 건너편</p>
-      <p>매교역 도보 7분</p>
-    </div>
-    <a href="https://map.naver.com/p/search/%EC%88%98%EC%9B%90%EC%8B%9C%20%EA%B6%8C%EC%84%A0%EA%B5%AC%20%EC%84%B8%EC%A7%80%EB%A1%9C%20110" target="_blank" rel="noopener" style="display:block;margin-top:10px;text-align:center;font-size:13px;font-weight:700;color:var(--navy-800);background:var(--ivory-dim);border-radius:10px;padding:11px;text-decoration:none;">네이버지도에서 길찾기</a>
-    <a href="tel:01046634040" style="display:block;margin-top:8px;text-align:center;font-size:13px;font-weight:800;color:var(--navy-900);background:var(--sun-400);border-radius:10px;padding:11px;text-decoration:none;">전화 문의 010-4663-4040</a>
   </section>
 
   <!-- 신청폼 -->
