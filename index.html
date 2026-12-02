@@ -150,7 +150,8 @@
 
   .photo-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
   .photo{aspect-ratio:4/3;border-radius:14px;background:linear-gradient(135deg,var(--ivory-dim),#dfe7ee);display:flex;align-items:center;justify-content:center;color:#9fb0c3;position:relative;overflow:hidden;}
-  .photo span{position:absolute;bottom:8px;left:10px;font-size:12px;font-weight:700;color:var(--navy-800);background:rgba(255,255,255,0.85);padding:3px 8px;border-radius:6px;}
+  .photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
+  .photo span{z-index:1;position:absolute;bottom:8px;left:10px;font-size:12px;font-weight:700;color:var(--navy-800);background:rgba(255,255,255,0.85);padding:3px 8px;border-radius:6px;}
 
   .premium{background:linear-gradient(160deg,var(--navy-700),var(--navy-900));color:var(--ivory);border-radius:18px;padding:22px 16px 18px;margin-top:26px;}
   .premium-eyebrow{font-size:11px;font-weight:800;letter-spacing:.12em;color:var(--sun-400);margin:0 0 6px;}
@@ -468,10 +469,10 @@
     <p class="section-label">Facility</p>
     <h2>시설 둘러보기</h2>
     <div class="photo-grid">
-      <div class="photo"><span>3F 웨이트존</span></div>
-      <div class="photo"><span>2F 유산소존</span></div>
-      <div class="photo"><span>탈의실</span></div>
-      <div class="photo"><span>개별 샤워실·파우더룸</span></div>
+      <div class="photo"><img src="facility-front.jpg?v=20261202" alt="카운터" loading="lazy"><span>카운터</span></div>
+      <div class="photo"><img src="facility-shower.jpg?v=20261202" alt="개별 샤워실·파우더룸" loading="lazy"><span>개별 샤워실·파우더룸</span></div>
+      <div class="photo"><img src="facility-cardio.jpg?v=20261202" alt="2F 유산소존" loading="lazy"><span>2F 유산소존</span></div>
+      <div class="photo"><img src="facility-weight.jpg?v=20261202" alt="3F 웨이트존" loading="lazy"><span>3F 웨이트존</span></div>
     </div>
     <div class="premium">
       <p class="premium-eyebrow">PREMIUM MACHINE</p>
