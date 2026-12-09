@@ -106,7 +106,9 @@
   .btn-primary{flex:1;display:flex;align-items:center;justify-content:center;background:var(--sun-400);color:var(--navy-900);font-weight:800;font-size:15px;padding:14px 16px;border-radius:14px;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.25);}
   .btn-call{display:flex;align-items:center;justify-content:center;gap:6px;background:rgba(255,255,255,0.1);border:1px solid var(--line);color:var(--ivory);font-weight:700;font-size:14px;padding:14px 16px;border-radius:14px;text-decoration:none;white-space:nowrap;}
   .hero-cta{flex-wrap:wrap;}
-  .btn-kakao{flex:1 1 100%;background:#FEE500;border-color:#FEE500;color:#191919;}
+  .hero-cta .btn-primary{flex:1 1 100%;}
+  .hero-cta .btn-call{flex:1 1 calc(50% - 4px);padding-left:8px;padding-right:8px;}
+  .btn-kakao{background:#FEE500;border-color:#FEE500;color:#191919;}
   .btn-call svg{width:17px;height:17px;stroke:var(--sun-300);flex-shrink:0;}
   .faq details{background:#fff;border:1px solid var(--ivory-dim);border-radius:12px;margin-bottom:8px;overflow:hidden;}
   .faq summary{list-style:none;cursor:pointer;padding:14px 16px;font-size:14px;font-weight:700;display:flex;justify-content:space-between;gap:10px;align-items:center;}
@@ -228,6 +230,10 @@
   select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%238ED2F2' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;}
   select option{color:#000;}
   .choice-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+  .choice-grid.three{grid-template-columns:repeat(3,1fr);}
+  .choice-grid.one{grid-template-columns:1fr;}
+  .pt-note{font-size:12.5px;line-height:1.5;color:rgba(255,255,255,.8);margin:8px 0 0;}
+  .pt-note b{color:#FFD84D;}
   .choice-grid.four{grid-template-columns:1fr 1fr;}
   .choice{
     background:rgba(255,255,255,0.06);border:1px solid var(--line);color:#fff;
@@ -288,7 +294,8 @@
   .price-row.main .best{display:inline-block;background:var(--navy-900);color:#FFD84D;font-size:11px;font-weight:900;padding:2px 8px;border-radius:999px;margin-left:6px;vertical-align:middle;letter-spacing:0;}
   .pt-card p.t{font-size:17px;}
   .pt-card p.d{font-size:12.5px;}
-  .pt-card p.price{font-size:21px;white-space:nowrap;text-align:right;flex-shrink:0;margin-left:10px;}
+  .pt-card{flex-wrap:wrap;gap:8px;}
+  .pt-card p.price{font-size:21px;white-space:nowrap;text-align:right;flex-shrink:0;margin-left:auto;}
 
   .cta-inline{display:flex;flex-direction:column;align-items:center;gap:2px;margin-top:14px;background:var(--sun-400);color:var(--navy-900);border-radius:14px;padding:15px 12px;text-decoration:none;font-weight:900;font-size:18px;box-shadow:0 4px 0 rgba(0,0,0,.18);}
   .cta-inline small{font-size:12px;font-weight:700;opacity:.8;}
@@ -422,7 +429,7 @@
           <p class="t" style="margin:0;">1:1 PT</p>
           <span class="price-badge" style="background:rgba(255,255,255,0.15);color:var(--sun-400);">선착순 20명</span>
         </div>
-        <p class="d">사전예약 시 회원권·운동복·수건 무료</p>
+        <p class="d">사전예약으로 PT 상담 신청 시<br><b style="color:#FFD84D;">40회 기준 4개월 회원권 + 운동복·수건 무료</b></p>
       </div>
       <p class="price">회당 4.5만원</p>
     </div>
@@ -710,12 +717,18 @@
       </div>
       <div class="field">
         <label>희망 회원권</label>
-        <div class="choice-grid" data-group="plan">
+        <div class="choice-grid three" data-group="plan">
           <button type="button" class="choice">12개월</button>
           <button type="button" class="choice">6개월</button>
           <button type="button" class="choice">3개월</button>
-          <button type="button" class="choice">PT (선착순 20명)</button>
         </div>
+      </div>
+      <div class="field">
+        <label>PT 상담 희망 (선택)</label>
+        <div class="choice-grid one" data-group="ptconsult" data-multi="true">
+          <button type="button" class="choice">PT 상담도 받아볼래요</button>
+        </div>
+        <p class="pt-note"><b>PT 상담 신청 시</b> 40회 기준 <b>4개월 회원권 + 운동복 + 수건 무료</b> 증정 · 선착순 20명</p>
       </div>
       <div class="field" id="referralField">
         <label for="referral">웨일짐24 헬스&PT를 어디서 알게 되셨나요?</label>
@@ -900,13 +913,15 @@
     var gender = getSelected('gender');
     if (!gender) { alert('성별을 선택해주세요.'); return; }
     var plan = getSelected('plan');
-    if (!plan) { alert('희망 회원권을 선택해주세요.'); return; }
+    var ptc = getSelected('ptconsult');
+    if (!plan && !ptc) { alert('희망 회원권을 선택해주세요. (PT 상담만 원하시면 PT 상담 버튼을 눌러주세요.)'); return; }
+    var interest = (plan || '') + (plan && ptc ? ' + ' : '') + (ptc ? 'PT상담' : '');
 
     var payload = {
       name: document.getElementById('name').value.trim(),
       phone: document.getElementById('phone').value,
       gender: gender,
-      interest: plan,
+      interest: interest,
       referral_source: document.getElementById('referral').value + (document.getElementById('friend').value.trim() ? ' (동반: ' + document.getElementById('friend').value.trim() + ')' : '')
     };
 
