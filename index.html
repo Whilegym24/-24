@@ -105,6 +105,17 @@
   .cd-item{text-align:center;position:relative;overflow:hidden;padding:14px 12px 14px;}
   .cd-t{font-size:15px;}
   .cd-v{font-size:52px;line-height:1.05;margin:4px 0 2px;}
+  .cd-item.on .cd-v{color:#081826;text-shadow:0 2px 0 rgba(255,255,255,.75),0 6px 16px rgba(8,24,38,.22);animation:cdpop 2.4s ease-in-out infinite;}
+  @keyframes cdpop{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+  .cd-item.on{background:linear-gradient(160deg,var(--sun-400),var(--sun-300));box-shadow:0 10px 26px rgba(0,0,0,.28),inset 0 0 0 2px rgba(255,255,255,.45);}
+  .cd-item.on::before{content:"";position:absolute;top:-20%;bottom:-20%;left:-60%;width:35%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-18deg);animation:pc2shine 4.2s ease-in-out infinite;pointer-events:none;}
+  .cd-item.on>*{position:relative;}
+  .cd-item.on .cd-live{position:absolute;}
+  .cd-item.on .cd-t{display:inline-block;background:#081826;color:#FFD84D;padding:4px 14px;border-radius:999px;font-size:14px;}
+  .cd-item.on .cd-s{color:#081826;font-size:14px;opacity:1;}
+  .cd-bar i{position:relative;}
+  .cd-bar i::after{content:"🔥";position:absolute;right:-6px;top:-9px;font-size:15px;}
+  @media(prefers-reduced-motion:reduce){.cd-item.on .cd-v,.cd-item.on::before,.cd-live i{animation:none}}
   .cd-live{display:inline-flex;align-items:center;gap:5px;position:absolute;top:10px;right:12px;font-size:10px;font-weight:900;letter-spacing:.06em;background:#E5252A;color:#fff;padding:3px 8px;border-radius:999px;}
   .cd-live i{width:6px;height:6px;border-radius:50%;background:#fff;animation:cdblink 1.1s ease-in-out infinite;}
   @keyframes cdblink{50%{opacity:.25}}
@@ -219,7 +230,14 @@
   .pc2-title{font-size:22px;font-weight:900;margin:10px 0 2px;letter-spacing:-0.03em;}
   .pc2-period{font-size:13.5px;font-weight:700;opacity:.8;margin:0 0 12px;}
   .pc2 .cheap-strip{margin:0 0 14px;}
-  .pc2-main{display:flex;flex-direction:column;align-items:center;padding:4px 0 10px;}
+  .pc2-main{display:flex;flex-direction:column;align-items:center;padding:16px 8px 14px;margin:0 0 14px;background:var(--navy-900);color:#fff;border-radius:16px;box-shadow:0 0 0 3px #E5252A,0 8px 20px rgba(8,24,38,.35);}
+  .pc2-main .bst{font-style:normal;background:#E5252A;color:#fff;font-size:12px;font-weight:900;padding:3px 12px;border-radius:999px;white-space:nowrap;margin-bottom:8px;}
+  .pc2-line{display:flex;align-items:baseline;justify-content:center;gap:8px;flex-wrap:nowrap;}
+  .pc2-main .pc2-m{font-size:24px;font-weight:900;color:#fff;display:block;}
+  .pc2-eq{font-size:24px;font-weight:900;color:#FFD84D;opacity:.8;}
+  .pc2-main .pc2-price{color:#FFD84D;text-shadow:0 0 18px rgba(255,216,77,.45);font-size:54px;margin:0;}
+  .pc2-main .pc2-price small{font-size:24px;}
+  .pc2-main .pc2-mo{color:#fff;opacity:.9;margin-top:4px;}
   .pc2-m{display:flex;align-items:center;justify-content:center;gap:7px;font-size:22px;font-weight:900;}
   .pc2-m .bst{font-style:normal;background:#E5252A;color:#fff;font-size:11px;font-weight:900;padding:3px 8px;border-radius:999px;white-space:nowrap;}
   .pc2-price{color:#0B4FB3;text-shadow:0 2px 0 rgba(255,255,255,.55);display:block;font-size:56px;font-weight:900;line-height:1.05;letter-spacing:-0.04em;margin:2px 0;}
@@ -227,7 +245,7 @@
   .pc2-mo{font-size:14px;font-weight:800;opacity:.85;}
   .pc2-save-x{font-size:13px;font-weight:700;margin:0 0 10px;}
   .pc2-save b{background:rgba(255,255,255,.7);padding:1px 6px;border-radius:6px;}
-  .pc2-six{display:flex;justify-content:space-between;align-items:center;font-size:16px;font-weight:700;padding:10px 6px;border-top:1px dashed rgba(0,0,0,.2);border-bottom:1px dashed rgba(0,0,0,.2);}
+  .pc2-six{display:flex;justify-content:space-between;align-items:center;font-size:16px;font-weight:700;padding:14px 6px;border-top:2.5px solid var(--navy-900);border-bottom:2.5px solid var(--navy-900);}
   .pc2-six b{font-size:22px;font-weight:900;}
   .pc2-list{list-style:none;margin:14px 0 0;padding:0;text-align:left;display:grid;gap:7px;}
   .pc2-list li{position:relative;padding-left:26px;font-size:14px;font-weight:700;opacity:0;transform:translateY(8px);transition:opacity .5s ease,transform .5s ease;}
@@ -238,7 +256,7 @@
   .pc2-btn{display:block;margin-top:14px;background:linear-gradient(180deg,#F23B3F,#D21F24);color:#fff;font-size:17px;font-weight:900;padding:15px 10px;border-radius:14px;text-decoration:none;animation:pc2glow 2.2s ease-in-out infinite;}
   @keyframes pc2glow{0%,100%{box-shadow:0 4px 0 rgba(120,0,0,.45),0 0 0 0 rgba(229,37,42,.5)}50%{box-shadow:0 4px 0 rgba(120,0,0,.45),0 0 0 10px rgba(229,37,42,0)}}
   .pc2-foot{font-size:12px;font-weight:700;opacity:.75;margin:10px 0 0;}
-  @media(max-width:340px){.pc2-price{font-size:46px}.pc2-m{font-size:19px}.pc2-title{font-size:19px}.pc2-list li{font-size:13px}}
+  @media(max-width:340px){.pc2-main .pc2-price{font-size:42px}.pc2-main .pc2-m,.pc2-eq{font-size:19px}.pc2-main .pc2-price small{font-size:19px}.pc2-line{gap:5px}.pc2-title{font-size:19px}.pc2-list li{font-size:13px}}
   @media(prefers-reduced-motion:reduce){.pc2::before,.pc2-hot,.pc2-btn{animation:none}.pc2-list li{opacity:1;transform:none;transition:none}}
   .price-badge.hot{background:#E5252A !important;color:#fff !important;font-weight:900;}
   .price-card{border-radius:14px;padding:16px;}
@@ -460,8 +478,8 @@
         <p class="pc2-period">~1월 15일 · 선착순 30명</p>
         <div class="cheap-strip">오픈 때 가장 저렴한 가격이에요</div>
         <div class="pc2-main">
-          <span class="pc2-m"><i class="bst">★ BEST</i>12개월</span>
-          <b class="pc2-price" id="pc2Price" data-n="33"><span class="pc2-num">33</span><small>만원</small></b>
+          <i class="bst">★ BEST 추천</i>
+          <div class="pc2-line"><span class="pc2-m">12개월</span><span class="pc2-eq">=</span><b class="pc2-price" id="pc2Price"><span class="pc2-num">33</span><small>만원</small></b></div>
           <span class="pc2-mo">월 27,500원 · 하루 약 900원</span>
         </div>
         <div class="pc2-six"><span>6개월</span><b>23만원</b></div>
