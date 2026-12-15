@@ -126,6 +126,14 @@
   .cd-chips span{background:var(--navy-900);color:#FFD84D;font-size:12px;font-weight:800;padding:5px 10px;border-radius:999px;white-space:nowrap;}
   .cd-item:not(.on) .cd-live,.cd-item:not(.on) .cd-bar,.cd-item:not(.on) .cd-dates,.cd-item:not(.on) .cd-chips{display:none;}
   @media(max-width:340px){.cd-v{font-size:42px}.cd-chips span{font-size:11px;padding:4px 8px}}
+  /* 길찾기 약도 */
+  .route-map{margin:0 0 20px;background:#fff;border-radius:18px;padding:12px 10px 10px;box-shadow:0 10px 26px rgba(0,0,0,.25);}
+  .rm-title{margin:0 0 8px;text-align:center;font-size:15px;font-weight:800;color:var(--navy-900);letter-spacing:-0.02em;}
+  .rm-title b{color:#E5252A;font-weight:900;}
+  .rm-svg{display:block;width:100%;height:auto;border-radius:12px;font-family:inherit;}
+  .rm-chev{animation:rmbounce 1.3s ease-in-out infinite;}
+  @keyframes rmbounce{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}
+  @media(prefers-reduced-motion:reduce){.rm-chev{animation:none}}
   .hero-cta{display:flex;gap:8px;margin:0 0 22px;}
   .btn-primary{flex:1;display:flex;align-items:center;justify-content:center;background:var(--sun-400);color:var(--navy-900);font-weight:800;font-size:15px;padding:14px 16px;border-radius:14px;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.25);}
   .btn-call{display:flex;align-items:center;justify-content:center;gap:6px;background:rgba(255,255,255,0.1);border:1px solid var(--line);color:var(--ivory);font-weight:700;font-size:14px;padding:14px 16px;border-radius:14px;text-decoration:none;white-space:nowrap;}
@@ -445,6 +453,63 @@
       <a class="btn-primary" href="#apply">사전예약 신청하기</a>
       <a class="btn-call" href="tel:01058326050"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>전화 문의</a>
       <a class="btn-call btn-kakao" href="https://open.kakao.com/o/sdIWFNZi" target="_blank" rel="noopener">카톡 문의</a>
+    </div>
+    <div class="route-map">
+      <p class="rm-title">매교역에서 <b>도보 7분</b> · 이렇게 오세요</p>
+      <svg class="rm-svg" role="img" aria-label="매교역에서 직진 후 우회전, 세지로를 따라 직진하면 웨일짐24. 펠루시드 아파트 옆, 엔마트·메가MGC커피 근처, 도보 약 7분" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 330" font-weight="800">
+<defs>
+<g id="rm-bld"><rect x="0" y="12" width="13" height="22" rx="2"/><rect x="16" y="0" width="14" height="34" rx="2"/><rect x="33" y="8" width="13" height="26" rx="2"/>
+<g fill="#EAF1F8"><rect x="3" y="16" width="3" height="3"/><rect x="8" y="16" width="3" height="3"/><rect x="3" y="23" width="3" height="3"/><rect x="8" y="23" width="3" height="3"/><rect x="20" y="4" width="3" height="3"/><rect x="25" y="4" width="3" height="3"/><rect x="20" y="11" width="3" height="3"/><rect x="25" y="11" width="3" height="3"/><rect x="20" y="18" width="3" height="3"/><rect x="25" y="18" width="3" height="3"/><rect x="20" y="25" width="3" height="3"/><rect x="25" y="25" width="3" height="3"/><rect x="36" y="13" width="3" height="3"/><rect x="41" y="13" width="3" height="3"/></g></g>
+
+</defs>
+<rect fill="#EEF2F6"/>
+<!-- 동네 블록 -->
+<g fill="#E4EAF0"><rect x="0" y="0" width="52" height="82" rx="6"/><rect x="0" y="116" width="52" height="64" rx="6"/><rect x="0" y="190" width="52" height="64" rx="6"/><rect x="222" y="0" width="62" height="30" rx="6"/><rect x="290" y="0" width="70" height="30" rx="6"/><rect x="262" y="118" width="40" height="28" rx="6"/><rect x="308" y="118" width="52" height="28" rx="6"/><rect x="0" y="266" width="360" height="64" rx="0" opacity="0"/></g>
+<!-- 철길(수인분당선) -->
+<rect x="0" y="95" width="30" height="8" fill="#F5C400"/>
+<!-- 단지 -->
+<rect x="70" y="0" width="140" height="88" rx="12" fill="#DDE8F3"/>
+<use href="#rm-bld" x="117" y="8" fill="#9DB1C9"/>
+<text x="140" y="58" text-anchor="middle" font-size="14" fill="#4B627E">매교역푸르지오</text>
+<text x="140" y="76" text-anchor="middle" font-size="14" fill="#4B627E">SK VIEW 아파트</text>
+<rect x="70" y="120" width="140" height="132" rx="12" fill="#DDE8F3"/>
+<use href="#rm-bld" x="117" y="130" fill="#9DB1C9"/>
+<text x="140" y="190" text-anchor="middle" font-size="14" fill="#4B627E">매교역</text>
+<text x="140" y="209" text-anchor="middle" font-size="15" fill="#4B627E">펠루시드아파트</text>
+<!-- 권선초 -->
+<rect x="236" y="150" width="104" height="58" rx="10" fill="#D5EEE5"/>
+<path d="M271 164 l17 -9 l17 9z M274 164 h28 v18 h-28z" fill="#43897A" transform="translate(-0,0)"/>
+<rect x="286" y="171" width="6" height="11" fill="#D5EEE5"/>
+<text x="288" y="199" text-anchor="middle" font-size="13" fill="#2F6B5C">권선초등학교</text>
+<!-- 길 안내 (파란 화살표) -->
+<path d="M102 108 L210 108 Q224 108 224 122 L224 212" fill="none" stroke="#0B5BE6" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="rm-chev" d="M211 204 L224 218 L237 204" fill="none" stroke="#0B5BE6" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<!-- 매교역 -->
+<rect x="6" y="94" width="96" height="30" rx="15" transform="translate(0,-1)" fill="#132E4F"/>
+<text x="54" y="115" text-anchor="middle" font-size="20" fill="#fff" font-weight="900">매교역</text>
+<rect x="6" y="64" width="80" height="22" rx="11" fill="#F8C93C"/>
+<text x="46" y="80" text-anchor="middle" font-size="12.5" fill="#132E4F">수인분당선</text>
+<rect x="6" y="132" width="86" height="26" rx="13" fill="#E5252A"/>
+<text x="49" y="150" text-anchor="middle" font-size="14.5" fill="#fff" font-weight="900">도보 7분</text>
+<!-- 방향 말풍선 -->
+<rect x="216" y="64" width="54" height="24" rx="8" fill="#0B5BE6"/><path d="M226 88 l5 9 l5 -9z" fill="#0B5BE6"/>
+<text x="243" y="81" text-anchor="middle" font-size="13.5" fill="#fff">우회전</text>
+<rect x="176" y="150" width="40" height="22" rx="8" fill="#0B5BE6"/><text x="196" y="166" text-anchor="middle" font-size="12.5" fill="#fff">직진</text>
+<!-- 웨일짐 -->
+<rect x="236" y="218" width="120" height="48" rx="14" fill="#132E4F"/>
+<path d="M254 252 C246 241 245 237 245 234 A9 9 0 1 1 263 234 C263 237 262 241 254 252Z" fill="#FF5A4E"/><circle cx="254" cy="234" r="3.4" fill="#fff"/>
+<text x="311" y="241" text-anchor="middle" font-size="20" fill="#FFD84D" font-weight="900">웨일짐24</text>
+<text x="311" y="258" text-anchor="middle" font-size="11.5" fill="#fff" font-weight="700">헬스&amp;PT · 2·3층</text>
+<!-- 주변 가게 -->
+<rect x="70" y="282" width="80" height="34" rx="8" fill="#DDE8F3"/>
+<text x="110" y="304" text-anchor="middle" font-size="13" fill="#4B627E">삼익아파트</text>
+<rect x="156" y="276" width="76" height="40" rx="10" fill="#FDE9E1"/>
+<circle cx="213" cy="296" r="13" fill="#F26B3A"/><path d="M207 291h2l2 8h8l2-6h-12" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="211" cy="302" r="1.2" fill="#fff"/><circle cx="218" cy="302" r="1.2" fill="#fff"/>
+<text x="176" y="301" text-anchor="middle" font-size="14" fill="#132E4F">엔마트</text>
+<rect x="240" y="276" width="116" height="40" rx="10" fill="#FDF0CE"/>
+<circle cx="257" cy="296" r="12" fill="#8A6F5A"/><path d="M251.5 291.5h10v5.5a3.6 3.6 0 0 1-3.6 3.6h-2.8a3.6 3.6 0 0 1-3.6-3.6z" fill="none" stroke="#fff" stroke-width="1.7"/><path d="M261.5 293h1.8a2.3 2.3 0 0 1 0 4.6h-1.8" fill="none" stroke="#fff" stroke-width="1.7"/>
+<text x="274" y="301" text-anchor="start" font-size="13" fill="#132E4F">메가MGC커피</text>
+</svg>
     </div>
     <div class="whale-scene" style="display:flex;align-items:center;justify-content:center;">
       <img src="logo.png?v=20261112" alt="웨일짐24 헬스&PT 로고" style="width:min(300px,84vw);height:auto;aspect-ratio:1;object-fit:contain;filter:drop-shadow(0 10px 28px rgba(79,179,232,0.28));">
