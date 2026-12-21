@@ -689,8 +689,8 @@
     <div class="build" id="buildBox">
       <div class="build-head"><b>웨일짐24 공사 진행 현황</b><span id="buildDate">12월 18일 기준</span></div>
       <div class="bstep done"><div class="bdot"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><div class="bbody"><span class="bname">철거</span><span class="btag">완료</span></div></div>
-      <div class="bstep now"><div class="bdot"></div><div class="bbody"><span class="bname">전기 증설</span><span class="btag">준비중</span></div></div>
       <div class="bstep"><div class="bdot"></div><div class="bbody"><span class="bname">인테리어 공사<small class="bsub">벽체 · 샤워실 · 락커룸</small></span><span class="btag">예정</span></div></div>
+      <div class="bstep now"><div class="bdot"></div><div class="bbody"><span class="bname">전기 증설</span><span class="btag">진행중</span></div></div>
       <div class="bstep"><div class="bdot"></div><div class="bbody"><span class="bname">마감<small class="bsub">바닥 · 도장 · 조명</small></span><span class="btag">예정</span></div></div>
       <div class="bstep"><div class="bdot"></div><div class="bbody"><span class="bname">기구 설치</span><span class="btag">예정</span></div></div>
       <div class="bstep goal"><div class="bdot"></div><div class="bbody"><span class="bname">3월 1일 정식 오픈</span><span class="btag">OPEN</span></div></div>
@@ -1181,8 +1181,8 @@
 <script>
 /* ===== 공사 진행 현황 설정: 여기만 고치면 됩니다 ===== */
 var PROGRESS = {
-  asOf: '2026-12-18',   // 기준일 (YYYY-MM-DD)
-  current: 2,           // 지금 진행중인 단계 번호 (1=철거, 2=전기 증설, 3=인테리어 공사, 4=마감, 5=기구 설치)
+  asOf: '2026-12-21',   // 기준일 (YYYY-MM-DD)
+  current: 2,           // 지금 진행중인 단계 번호 (1=철거, 2=인테리어 공사, 3=전기 증설, 4=마감, 5=기구 설치)
   autoDate: false       // true로 바꾸면 기준일 대신 '접속한 날짜'가 표시돼요 (추천하지 않아요)
 };
 (function(){
@@ -1194,7 +1194,7 @@ var PROGRESS = {
       var n=i+1, el=steps[i], dot=el.querySelector('.bdot'), tag=el.querySelector('.btag');
       el.classList.remove('done','now');
       if(n<PROGRESS.current){el.classList.add('done');dot.innerHTML=check;tag.textContent='완료';}
-      else if(n===PROGRESS.current){el.classList.add('now');dot.innerHTML='';tag.textContent='준비중';}
+      else if(n===PROGRESS.current){el.classList.add('now');dot.innerHTML='';tag.textContent='진행중';}
       else{dot.innerHTML='';tag.textContent='예정';}
     }
     var d;
