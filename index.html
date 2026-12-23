@@ -439,6 +439,34 @@
   <!-- Vercel 방문 통계 -->
   <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
   <script defer src="/_vercel/insights/script.js"></script>
+<style>
+  /* 첫 화면 가격 박스 */
+  .hero-price{background:rgba(255,201,60,.10);border:1.5px solid var(--sun-400);border-radius:16px;padding:14px 16px;margin:14px 0 18px;}
+  .hero-price p{margin:0;}
+  .hero-price .hp-lab{display:inline-block;background:var(--sun-400);color:var(--navy-900);font-size:12px;font-weight:900;border-radius:99px;padding:3px 10px;margin-bottom:6px;}
+  .hero-price .hp-main{font-size:26px;font-weight:900;color:#fff;letter-spacing:-.5px;line-height:1.25;}
+  .hero-price .hp-main b{color:var(--sun-400);}
+  .hero-price .hp-main small{font-size:14px;font-weight:700;color:rgba(255,255,255,.7);margin-left:4px;}
+  .hero-price .hp-gift{font-size:14.5px;font-weight:800;color:#fff;margin-top:4px;}
+  .hero-price .hp-lock{font-size:12.5px;font-weight:700;color:rgba(255,255,255,.75);margin-top:6px;}
+</style>
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1917430266360447');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=1917430266360447&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
 </head>
 <body>
 
@@ -472,6 +500,12 @@
           </div>
         </div>
       </div>
+    </div>
+    <div class="hero-price">
+      <span class="hp-lab">1차 사전예약 · ~1/15 · 선착순 30명</span>
+      <p class="hp-main">12개월 <b>33만원</b><small>월 27,500원</small></p>
+      <p class="hp-gift">🎁 운동복 + 수건 무료 (13.2만원 상당)</p>
+      <p class="hp-lock">예약은 무료 · 지금 예약하면 결제일과 상관없이 1차 가격 확정</p>
     </div>
     <span class="eyebrow">웨일짐24 헬스&PT · 수원 매교역 신규 오픈</span>
     <h1>헬스 처음이어도 괜찮아요<br><span>24시간 헬린이 놀이터</span></h1>
@@ -1079,6 +1113,27 @@
   }
   applySrc();
 
+  // 유입 경로 자동 판별: ?src= → utm_source → 이전 페이지(referrer) 순서
+  function autoReferral(){
+    var q = new URLSearchParams(location.search);
+    var us = (q.get('utm_source') || '').toLowerCase();
+    var ref = (document.referrer || '').toLowerCase();
+    var sel = document.getElementById('referral');
+    if (!sel.value) {
+      var v = '';
+      if (us.indexOf('insta') > -1 || us.indexOf('ig') === 0 || us.indexOf('facebook') > -1 || us.indexOf('meta') > -1) v = '인스타그램';
+      else if (us.indexOf('naver') > -1) v = '네이버';
+      else if (us.indexOf('daangn') > -1 || us.indexOf('karrot') > -1) v = '당근마켓';
+      else if (ref.indexOf('instagram') > -1 || ref.indexOf('facebook') > -1) v = '인스타그램';
+      else if (ref.indexOf('naver') > -1) v = '네이버';
+      else if (ref.indexOf('daangn') > -1) v = '당근마켓';
+      if (v) sel.value = v;
+    }
+    var tag = [q.get('utm_source'), q.get('utm_medium'), q.get('utm_campaign')].filter(Boolean).join('/');
+    return tag;
+  }
+  var __utmTag = autoReferral();
+
   // 지인소개를 고르면 동반 지인 입력란 표시
   function updateFriend(){
     var show = document.getElementById('referral').value === '지인소개';
@@ -1087,6 +1142,18 @@
   }
   document.getElementById('referral').addEventListener('change', updateFriend);
   updateFriend();
+
+  // Meta 픽셀 클릭 이벤트
+  document.addEventListener('click', function(e){
+    var a = e.target.closest && e.target.closest('a');
+    if (!a || !window.fbq) return;
+    var h = a.getAttribute('href') || '';
+    try {
+      if (h === '#apply') fbq('track', 'InitiateCheckout');
+      else if (h.indexOf('tel:') === 0) fbq('track', 'Contact', {method: 'phone'});
+      else if (h.indexOf('open.kakao.com') > -1) fbq('track', 'Contact', {method: 'kakao'});
+    } catch(err) {}
+  }, true);
 
   var __pageOpened = Date.now();
   // 폼 제출 -------------------------------------------------
@@ -1128,7 +1195,7 @@
       phone: document.getElementById('phone').value,
       gender: gender,
       interest: interest,
-      referral_source: document.getElementById('referral').value + (document.getElementById('friend').value.trim() ? ' (동반: ' + document.getElementById('friend').value.trim() + ')' : '')
+      referral_source: (document.getElementById('referral').value || '직접접속') + (__utmTag ? ' [' + __utmTag + ']' : '') + (document.getElementById('friend').value.trim() ? ' (동반: ' + document.getElementById('friend').value.trim() + ')' : '')
     };
 
     var submitBtn = document.querySelector('.submit-btn');
@@ -1146,6 +1213,7 @@
       return;
     }
 
+    try { if (window.fbq) fbq('track', 'Lead', {content_name: payload.interest}); } catch(err) {}
     try {
       var __d = JSON.parse(localStorage.getItem('wg_done') || '[]'); __d.push(payload.phone);
       localStorage.setItem('wg_done', JSON.stringify(__d));
