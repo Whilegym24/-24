@@ -518,14 +518,14 @@ src="https://www.facebook.com/tr?id=1917430266360447&ev=PageView&noscript=1"
           <svg class="ti-ic" viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
           <div>
             <p class="ti-big accent">24시간 연중무휴</p>
-            <p class="ti-sub">200평대 · 2·3층<br>웨이트·유산소 분리형</p>
+            <p class="ti-sub">2층 유산소 · 3층 웨이트<br>층별 분리형</p>
           </div>
         </div>
       </div>
     </div>
     <div class="hero-price">
       <span class="hp-lab">1차 사전예약 · ~1/15 · 선착순 30명</span>
-      <p class="hp-main">12개월 <b>33만원</b><small>월 27,500원</small></p>
+      <p class="hp-main">12개월 <b>36.3만원</b><small>부가세 포함</small></p>
       <p class="hp-gift">🎁 운동복 + 수건 무료 (13.2만원 상당)</p>
       <p class="hp-lock">예약은 무료 · 지금 예약하면 결제일과 상관없이 1차 가격 확정</p>
     </div>
@@ -629,10 +629,10 @@ src="https://www.facebook.com/tr?id=1917430266360447&ev=PageView&noscript=1"
         <div class="cheap-strip">오픈 때 가장 저렴한 가격이에요</div>
         <div class="pc2-main">
           <i class="bst">★ BEST 추천</i>
-          <div class="pc2-line"><span class="pc2-m">12개월</span><span class="pc2-eq">=</span><b class="pc2-price" id="pc2Price"><span class="pc2-num">33</span><small>만원</small></b></div>
-          <span class="pc2-mo">월 27,500원 · 하루 약 900원</span>
+          <div class="pc2-line"><span class="pc2-m">12개월</span><span class="pc2-eq">=</span><b class="pc2-price" id="pc2Price"><span class="pc2-num">36.3</span><small>만원</small></b></div>
+          <span class="pc2-mo">부가세 포함 363,000원 · 월 30,250원</span>
         </div>
-        <div class="pc2-six"><span>6개월</span><b>23만원</b></div>
+        <div class="pc2-six"><span>6개월</span><b>25.3만원 <small style="font-size:.6em;font-weight:700">부가세 포함</small></b></div>
         <ul class="pc2-list">
           <li>24시간 연중무휴 이용</li>
           <li>헬스장 전용 주차 가능</li>
@@ -794,7 +794,7 @@ src="https://www.facebook.com/tr?id=1917430266360447&ev=PageView&noscript=1"
       <div class="card">
         <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
         <p>쾌적한 신설 공간</p>
-        <small>200평대 넓은 공간</small>
+        <small>2층·3층 두 개 층</small>
       </div>
       <div class="card wide">
         <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
@@ -884,7 +884,7 @@ src="https://www.facebook.com/tr?id=1917430266360447&ev=PageView&noscript=1"
           <span class="role-tag">TRAINER</span>
           <p class="m-title">신동환 트레이너</p>
           <p class="m-spec">체형교정 전문</p>
-          <p class="m-msg">몸이 불편하신 분, 한 번 무료로 받아보세요. 달라지는 걸 직접 느껴보세요</p>
+          <p class="m-msg">자세가 고민이신 분, 한 번 무료로 받아보세요. 바른 자세와 동작을 같이 익혀봐요</p>
         </div>
       </div>
       <div class="member">
@@ -1095,14 +1095,14 @@ src="https://www.facebook.com/tr?id=1917430266360447&ev=PageView&noscript=1"
   // 가격 카드: 화면에 보이면 효과 시작 + 숫자 올라가기, 버튼 누르면 12개월 선택
   (function(){
     var card = document.getElementById('priceCard'); if (!card) return;
-    var numEl = card.querySelector('.pc2-num'), target = parseInt(numEl.textContent, 10);
+    var numEl = card.querySelector('.pc2-num'), target = parseFloat(numEl.textContent);
     var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     function run(){
       card.classList.add('in');
       if (reduce) return;
       var t0 = null;
-      function step(ts){ if(!t0) t0 = ts; var k = Math.min((ts - t0) / 900, 1); numEl.textContent = Math.round(target * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(step); else numEl.textContent = target; }
-      numEl.textContent = '0'; requestAnimationFrame(step);
+      function step(ts){ if(!t0) t0 = ts; var k = Math.min((ts - t0) / 900, 1); numEl.textContent = (target * (1 - Math.pow(1 - k, 3))).toFixed(1); if (k < 1) requestAnimationFrame(step); else numEl.textContent = target; }
+      numEl.textContent = '0.0'; requestAnimationFrame(step);
     }
     if ('IntersectionObserver' in window) {
       var io = new IntersectionObserver(function(es){ if (es[0].isIntersecting) { run(); io.disconnect(); } }, {threshold: 0.35});
